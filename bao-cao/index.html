@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Báo cáo CORN CHIP · Hôm nay xem gì?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Trang báo cáo cho team brand: bộ lọc thời gian, các con số chính, rồi 5 phần theo thứ tự câu hỏi cần trả lời. Cùng khung với báo cáo XO Game. */
+:root{
+  --bg:#050918; --card:#0c1334; --line:#232f68; --ink:#eef3ff; --muted:#9db0de;
+  --x:#4eb2e6; --o:#e4572e; --bo:#ffc93c; --cay:#e4572e; --gold:#ffd42e; --ok:#3ddc97; --warn:#ffb020;
+  --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--font)}
+main{max-width:1040px;margin:0 auto;padding:18px 16px 60px;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:24px;font-weight:800}
+h2{font-size:19px;font-weight:800}
+h3{font-size:14px;font-weight:600;color:var(--muted)}
+p{margin:0}
+[hidden]{display:none!important}
+button,input{font:inherit}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.top .sub{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.dot.off{background:var(--warn);box-shadow:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--gold);color:#2a1a00;border-color:var(--gold)}
+.chip.ghost{color:var(--muted)}
+input[type=date]{background:var(--card);border:1.5px solid var(--line);border-radius:10px;color:var(--ink);padding:6px 10px;color-scheme:dark}
+input[type=password]{background:var(--card);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);padding:12px 14px;width:100%;font-size:16px}
+.banner{border:1.5px solid var(--warn);color:var(--warn);border-radius:12px;padding:9px 14px;font-weight:600;font-size:13px}
+.login{max-width:380px;margin:12vh auto 0;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.login .go{border:0;border-radius:12px;padding:12px;background:var(--gold);color:#2a1a00;font-weight:800;cursor:pointer;font-size:16px}
+.banner.info{border-color:var(--line);color:var(--muted);font-weight:400}
+.err{color:#ff7a7a;font-size:14px;min-height:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:2px}
+.kpi b{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi span{color:var(--muted);font-size:13px}
+.kpi small{color:var(--muted);font-size:12px}
+section{display:flex;flex-direction:column;gap:12px}
+section>p.q{color:var(--muted);font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.rows{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:minmax(80px,32%) 1fr auto;gap:10px;align-items:center;font-size:14px}
+.row .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows.wide .row{grid-template-columns:minmax(120px,48%) 1fr auto}
+.rows.wide .row .l{white-space:normal;line-height:1.3}
+.row .t{height:14px;background:#141d4a;border-radius:99px;position:relative;overflow:hidden}
+.row .t i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--x),#7fd0ff)}
+.row .t em{position:absolute;top:0;bottom:0;background:rgba(255,212,46,.35);border-left:2px solid var(--gold);border-right:2px solid var(--gold)}
+.row .v{font-variant-numeric:tabular-nums;font-weight:600;min-width:46px;text-align:right}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table.mx{border-collapse:separate;border-spacing:4px;width:100%}
+.mx th{font-size:12.5px;font-weight:600;color:var(--muted);padding:4px 6px;text-align:center}
+.mx th.l{text-align:left}
+.mx td{text-align:center;border-radius:10px;padding:12px 6px;font-variant-numeric:tabular-nums;background:#101845;min-width:70px}
+.mx td b{display:block;font-size:18px}
+.mx td span{font-size:11.5px;color:var(--muted)}
+.mx td.top{outline:2.5px solid var(--gold);outline-offset:-1px}
+.mx td.tot{background:transparent;color:var(--muted)}
+.insight{background:rgba(255,212,46,.1);border:1px solid rgba(255,212,46,.45);border-radius:12px;padding:11px 14px;font-weight:600}
+.rate{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
+.rate .big{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.rate.x .big{color:var(--x)} .rate.o .big{color:var(--o)}
+.rate .big small{font-size:16px;color:var(--muted);font-weight:600}
+.dist .row{grid-template-columns:34px 1fr 52px}
+.dist .t i{background:linear-gradient(90deg,var(--c),#fff3)}
+.note{font-size:12.5px;color:var(--muted)}
+.warn{color:var(--warn)}
+.donut{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.donut .ring{width:150px;height:150px;border-radius:50%;flex:none;position:relative}
+.donut .ring::after{content:"";position:absolute;inset:30px;border-radius:50%;background:var(--card)}
+.donut ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14px;flex:1;min-width:200px}
+.donut li{display:flex;align-items:center;gap:8px}
+.donut li i{width:11px;height:11px;border-radius:3px;flex:none}
+.donut li b{margin-left:auto;font-variant-numeric:tabular-nums}
+details{color:var(--muted);font-size:13px}
+details summary{cursor:pointer;color:var(--ink);font-weight:600}
+details ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (max-width:520px){ .kpi b{font-size:24px} .row{grid-template-columns:minmax(70px,34%) 1fr auto} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+</style>
+<style>
+.rate.bo .big{color:var(--bo)} .rate.cay .big{color:var(--cay)}
+</style>
+</head>
+<body>
+
+<!-- Đăng nhập -->
+<form class="login" id="login" hidden autocomplete="off">
+  <h1>Báo cáo CORN CHIP</h1>
+  <p class="note">Game "Hôm nay xem gì?". Nhập mật khẩu xem báo cáo.</p>
+  <input type="password" id="pw" placeholder="Mật khẩu" autocomplete="current-password" aria-label="Mật khẩu" required>
+  <div class="err" id="loginErr" role="alert"></div>
+  <button class="go" type="submit">Xem báo cáo</button>
+</form>
+
+<main id="app" hidden>
+  <header class="top">
+    <div>
+      <h1>Báo cáo CORN CHIP · Hôm nay xem gì?</h1>
+      <p class="sub"><span class="dot" id="dot"></span><span id="stamp">Đang tải…</span></p>
+    </div>
+    <div class="bar" role="group" aria-label="Khoảng thời gian">
+      <button class="chip" data-r="all" aria-pressed="true">Tất cả</button>
+      <button class="chip" data-r="30" aria-pressed="false">30 ngày</button>
+      <button class="chip" data-r="7" aria-pressed="false">7 ngày</button>
+      <button class="chip" data-r="0" aria-pressed="false">Hôm nay</button>
+      <label class="note" style="display:flex;align-items:center;gap:6px">Từ ngày <input type="date" id="tu"></label>
+      <button class="chip ghost" id="refresh">Làm mới</button>
+      <button class="chip ghost" id="logout">Thoát</button>
+    </div>
+  </header>
+
+  <div class="banner" id="demoBanner" hidden>DỮ LIỆU MẪU, không phải số thật. Dùng để xem bố cục.</div>
+  <div class="banner" id="netBanner" hidden></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <h2>1. Bao nhiêu người vào game?</h2>
+    <p class="q">Mỗi lần mở link hoặc quét mã là một lượt vào. "Người" là một trình duyệt trên một thiết bị.</p>
+    <div class="grid2">
+      <div class="card"><h3>Người vào game theo ngày (30 ngày gần nhất)</h3><div class="chart" id="chDay"></div><div class="legend" id="lgDay"></div></div>
+      <div class="card"><h3>24 giờ gần nhất (giờ Việt Nam)</h3><div class="chart" id="chHour"></div><div class="legend" id="lgHour"></div></div>
+      <div class="card"><h3>Vào từ đâu</h3><div class="rows wide" id="srcRows"></div><p class="note" id="srcNote"></p></div>
+      <div class="card"><h3>Thiết bị</h3><div class="rows" id="devRows"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Ai chơi nhiều nhất?</h2>
+    <p class="q">Giới tính và độ tuổi của những người đã trả lời khảo sát.</p>
+    <div class="card">
+      <div class="insight" id="mxInsight"></div>
+      <div style="overflow-x:auto"><table class="mx" id="mx"></table></div>
+      <p class="note" id="mxNote"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Người chơi chấm điểm CORN CHIP thế nào?</h2>
+    <p class="q">Thang 5 điểm, từ 😖 đến 🤩. Người chọn "Chưa thử" không tính vào điểm.</p>
+    <div class="grid2" id="rates"></div>
+    <div class="grid2">
+      <div class="card"><h3>Điểm trung bình theo nhóm tuổi</h3><div style="overflow-x:auto"><table class="mx" id="ageRate"></table></div></div>
+      <div class="card"><h3>Điểm trung bình theo giới tính</h3><div style="overflow-x:auto"><table class="mx" id="genderRate"></table></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Người chơi chọn gì khi quay reel?</h2>
+    <p class="q">Mỗi người tính theo lựa chọn ở lần quay đầu tiên của họ trong khoảng thời gian đang xem.</p>
+    <div class="grid2">
+      <div class="card"><h3>Món nhâm nhi chọn cho bộ phim</h3><div class="rows" id="viRows"></div><p class="note" id="viNote"></p></div>
+      <div class="card"><h3>Xem cùng ai</h3><div class="rows" id="watchRows"></div></div>
+      <div class="card"><h3>Tâm trạng hôm nay</h3><div class="rows wide" id="moodRows"></div></div>
+      <div class="card"><h3>Chủ đề phim</h3><div class="rows wide" id="eraRows"></div></div>
+      <div class="card"><h3>10 phim quay trúng nhiều nhất</h3><div class="rows wide" id="filmRows"></div></div>
+      <div class="card"><h3>Vị chọn trong game theo nhóm tuổi</h3><div style="overflow-x:auto"><table class="mx" id="viAge"></table></div><p class="note">Chỉ tính người đã trả lời khảo sát.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Người chơi có ở lại và quay lại không?</h2>
+    <p class="q">Số lần quay reel, thời gian trên trang và tỉ lệ quay lại.</p>
+    <div class="kpis" id="kpis2"></div>
+    <details><summary>Cách tính các con số này</summary><ul>
+      <li><b>Người quay reel:</b> người đã bấm quay ít nhất 1 lần.</li>
+      <li><b>Thời gian trên trang:</b> thời gian trang được mở và đang hiện trên màn hình, mỗi lượt vào tính một lần. Con số đo được lúc người xem rời hoặc chuyển ứng dụng, nên người tắt đột ngột có thể thiếu.</li>
+      <li><b>Quay lại hôm sau:</b> trong những người đã vào từ hôm qua trở về trước, bao nhiêu người vào lại đúng ngày hôm sau ngày đầu tiên.</li>
+      <li><b>Quay lại trong 7 ngày:</b> tương tự, tính người đã vào từ 7 ngày trước và quay lại ít nhất 1 lần trong 7 ngày sau ngày đầu.</li>
+      <li>Người dưới 15 tuổi trả lời khảo sát không gắn mã người chơi, nên không có trong số quay lại.</li>
+      <li>Một người dùng 2 trình duyệt hoặc xóa dữ liệu trình duyệt sẽ bị đếm thành 2 người.</li>
+    </ul></details>
+  </section>
+</main>
+<script>
+/* Cấu hình kết nối. Khóa này là khóa công khai, cùng khóa trong game. */
+const SB = { url: 'https://zcqcigmmbmuoxhsfwuyb.supabase.co', key: 'sb_publishable_XPl3VOgRv3YwbeHHntNOoA_t7x4AXTS' };
+const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);       // chỉ khi chạy thử trên máy mới được đổi địa chỉ
+if (LOCAL){ const a = new URLSearchParams(location.search).get('api'); if (a) SB.url = a; }
+const DEMO = location.hash === '#demo';
+const REFRESH_MS = 30000, PW_KEY = 'cc_bc_pw';
+const $ = id => document.getElementById(id);
+const nf = n => (n === null || n === undefined) ? '–' : Number(n).toLocaleString('vi-VN');
+const pct = (a, b, d = 0) => b > 0 ? (100 * a / b).toFixed(d).replace('.', ',') + '%' : '–';
+const dec = v => v === null || v === undefined ? '–' : String(v).replace('.', ',');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dur = s => { if (s === null || s === undefined) return '–'; s = Math.round(s); const m = Math.floor(s / 60); return m ? `${m} phút ${String(s % 60).padStart(2, '0')} giây` : `${s} giây`; };
+const vnToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
+const addDays = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+
+let range = 'all', timer = 0, busy = false, lastOk = 0;
+
+/* ---------- gọi máy chủ ---------- */
+function getTu(){
+  const manual = $('tu').value; if (manual) return manual;
+  const t = vnToday();
+  return range === 'all' ? null : range === '0' ? t : addDays(t, -(Number(range) - 1));
+}
+async function fetchReport(){
+  if (DEMO) return demoData();
+  const r = await fetch(SB.url + '/rest/v1/rpc/cc_bao_cao', { method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: SB.key, Authorization: 'Bearer ' + SB.key },
+    body: JSON.stringify({ mat_khau: sessionStorage.getItem(PW_KEY) || '', tu: getTu() }) });
+  if (!r.ok) throw new Error('http ' + r.status);
+  return r.json();
+}
+async function load(){
+  if (busy) return; busy = true; clearTimeout(timer);
+  try {
+    const d = await fetchReport();
+    if (d.loi){ handleErr(d.loi); return; }
+    $('netBanner').hidden = true; $('dot').classList.remove('off'); lastOk = Date.now(); render(d);
+    $('stamp').textContent = 'Cập nhật lúc ' + new Date().toLocaleTimeString('vi-VN') + ' · tự làm mới mỗi 30 giây';
+  } catch (e){
+    $('netBanner').hidden = false; $('netBanner').textContent = 'Không kết nối được máy chủ. Đang giữ số liệu lần trước' + (lastOk ? ' (lúc ' + new Date(lastOk).toLocaleTimeString('vi-VN') + ')' : '') + ' và sẽ thử lại.';
+    $('dot').classList.add('off');
+  } finally { busy = false; if (!document.hidden && !$('app').hidden) timer = setTimeout(load, REFRESH_MS); }
+}
+function handleErr(loi){
+  sessionStorage.removeItem(PW_KEY); showLogin();
+  $('loginErr').textContent = loi === 'sai_mat_khau' ? 'Mật khẩu chưa đúng.' : loi === 'khoa' ? 'Nhập sai nhiều lần. Thử lại sau 15 phút.' : 'Chưa đặt mật khẩu. Hãy chạy lệnh đặt mật khẩu trong Supabase (xem cuối file tools/supabase-cornchip.sql).';
+}
+function showLogin(){ $('app').hidden = true; $('login').hidden = false; clearTimeout(timer); $('pw').focus(); }
+function showApp(){ $('login').hidden = true; $('app').hidden = false; $('demoBanner').hidden = !DEMO; }
+
+/* ---------- vẽ biểu đồ ---------- */
+function niceMax(v){ if (v <= 5) return 5; const p = Math.pow(10, Math.floor(Math.log10(v))); return [1, 2, 2.5, 5, 10].map(m => m * p).find(m => m >= v) || v; }
+function lineChart(el, labels, series){
+  const W = 640, H = 230, L = 38, R = 10, T = 12, B = 30, n = labels.length;
+  const max = niceMax(Math.max(1, ...series.flatMap(s => s.values)));
+  const X = i => n === 1 ? (L + W - R) / 2 : L + (W - L - R) * i / (n - 1), Y = v => T + (H - T - B) * (1 - v / max);
+  let g = '';
+  for (let k = 0; k <= 4; k++){ const v = max * k / 4, y = Y(v); g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#232f68" stroke-width="1"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" fill="#9db0de" font-size="11">${nf(Math.round(v))}</text>`; }
+  const step = Math.max(1, Math.ceil(n / 7));
+  labels.forEach((lb, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" fill="#9db0de" font-size="11">${esc(lb)}</text>`; });
+  series.forEach((s, si) => {
+    const pts = s.values.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+    if (si === 0) g += `<polygon points="${X(0)},${Y(0)} ${pts} ${X(n - 1)},${Y(0)}" fill="${s.color}" opacity=".16"/>`;
+    g += `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    s.values.forEach((v, i) => { g += `<circle cx="${X(i)}" cy="${Y(v)}" r="${n > 40 ? 2 : 3.5}" fill="${s.color}"><title>${esc(labels[i])} · ${esc(s.name)}: ${nf(v)}</title></circle>`; });
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ đường">${g}</svg>`;
+}
+function columns(el, labels, values, color){
+  const W = 640, H = 200, L = 38, R = 6, T = 10, B = 30, n = labels.length, max = niceMax(Math.max(1, ...values)), bw = (W - L - R) / n;
+  let g = '';
+  for (let k = 0; k <= 4; k++){ const v = max * k / 4, y = T + (H - T - B) * (1 - v / max); g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#232f68"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" fill="#9db0de" font-size="11">${nf(Math.round(v))}</text>`; }
+  values.forEach((v, i) => { const h = (H - T - B) * v / max, x = L + bw * i + 2; g += `<rect x="${x}" y="${H - B - h}" width="${Math.max(2, bw - 4)}" height="${h}" rx="3" fill="${color}"><title>${esc(labels[i])}: ${nf(v)}</title></rect>`; });
+  labels.forEach((lb, i) => { if (i % 4 === 0 || i === n - 1) g += `<text x="${L + bw * i + bw / 2}" y="${H - 8}" text-anchor="middle" fill="#9db0de" font-size="11">${esc(lb.slice(-3))}</text>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ cột">${g}</svg>`;
+}
+function rowsHtml(items, max, fmt){
+  max = max || Math.max(1, ...items.map(i => i.v));
+  return items.length ? items.map(i => `<div class="row"><span class="l" title="${esc(i.l)}">${esc(i.l)}</span><span class="t"><i style="width:${Math.max(2, 100 * i.v / max)}%${i.c ? `;background:${i.c}` : ''}"></i>${i.band ? `<em style="left:${i.band[0]}%;width:${i.band[1] - i.band[0]}%"></em>` : ''}</span><span class="v">${fmt ? fmt(i) : nf(i.v)}</span></div>`).join('') : '<p class="note">Chưa có số liệu.</p>';
+}
+
+/* ---------- đổ số liệu ---------- */
+const AGE_ORDER = ['u15', '15-18', '19-22', '23-30', '30+'], AGE_LABEL = { 'u15': 'Dưới 15 tuổi', '15-18': '15 – 18 tuổi', '19-22': '19 – 22 tuổi', '23-30': '23 – 30 tuổi', '30+': 'Trên 30 tuổi', '?': 'Không rõ' };
+const ageLabel = a => AGE_LABEL[a] || a;
+const ageSort = (a, b) => { const ia = AGE_ORDER.indexOf(a), ib = AGE_ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || String(a).localeCompare(String(b)); };
+const QR_PACK = { 'qr-bo': ' · gói Bắp Bơ', 'qr-cay': ' · gói Bắp Cay' };
+const srcLabel = s => /^qr/.test(s) ? 'Quét mã QR' + (QR_PACK[s] || (s === 'qr' ? '' : ' (' + s.replace(/^qr-?/, '') + ')')) : s === 'direct' ? 'Mở trực tiếp (không rõ nguồn)' : s;
+const VI = { butter: 'Bắp Bơ', spicy: 'Bắp Cay' }, VI_C = { butter: '#ffc93c', spicy: '#e4572e' };
+const WATCH = { alone: 'Một mình', besties: 'Hội bạn thân', love: 'Người yêu', parents: 'Ba mẹ', khong_chon: 'Không chọn' };
+const MOOD = { khuya: 'Cày phim khuya', hendo: 'Hẹn hò tại gia', buon: 'Muốn khóc một trận', chill: 'Cuối tuần chill', nao: 'Kích não một chút', cuoi: 'Haha đơn giản thôi', cuoito: 'Muốn cười không ngậm được mồm', boost: 'Boost mood' };
+const ERA = { all: 'Tất cả', co: 'Cổ trang', hien: 'Hiện đại', hanhdong: 'Hành động', phieuluu: 'Phiêu lưu', haihuoc: 'Hài hước', tinhcam: 'Tình cảm', tamly: 'Tâm lý', khvt: 'Khoa học viễn tưởng', kyao: 'Kỳ ảo / Giả tưởng', hoathinh: 'Hoạt hình', tvshow: 'TV Shows' };
+const kpiHtml = list => list.map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span><small>${k[2] || ''}</small></div>`).join('');
+const shareRows = (list, labels, colors) => { const tot = (list || []).reduce((s, x) => s + x.n, 0); return rowsHtml((list || []).map(x => ({ l: labels[x.k] || x.k, v: x.n, c: colors && colors[x.k] ? colors[x.k] : '' })), 0, i => `${nf(i.v)} · ${pct(i.v, tot)}`); };
+
+function render(d){
+  const t = d.tong || {}, q = d.quay_lai || {};
+  $('kpis').innerHTML = kpiHtml([
+    [nf(t.nguoi_vao), 'Người vào game', `${nf(t.luot_vao)} lượt mở trang · ${nf(t.nguoi_moi)} người mới`],
+    [nf(t.nguoi_quay), 'Người quay reel (≥1 lần)', t.nguoi_vao ? pct(t.nguoi_quay, t.nguoi_vao) + ' người vào có quay' : ''],
+    [nf(t.luot_quay), 'Lượt quay reel', t.tb_quay_moi_nguoi ? `TB ${dec(t.tb_quay_moi_nguoi)} lượt mỗi người` : ''],
+    [nf(t.tra_loi_khao_sat), 'Người trả lời khảo sát', t.nguoi_quay ? pct(t.tra_loi_khao_sat, t.nguoi_quay) + ' người quay reel' : '']
+  ]);
+
+  // 1. vào game
+  const days = d.ngay || [];
+  lineChart($('chDay'), days.map(x => x.ngay.slice(5).split('-').reverse().join('/')), [{ name: 'Người vào', color: '#4eb2e6', values: days.map(x => x.nguoi_vao) }, { name: 'Người quay reel', color: '#ffc93c', values: days.map(x => x.nguoi_quay) }]);
+  $('lgDay').innerHTML = '<span><i style="background:#4eb2e6"></i>Người vào game</span><span><i style="background:#ffc93c"></i>Người quay reel</span>';
+  const hrs = d.gio || [];
+  columns($('chHour'), hrs.map(x => x.gio), hrs.map(x => x.nguoi_vao), '#4eb2e6');
+  $('lgHour').innerHTML = `<span><i style="background:#4eb2e6"></i>Người vào game mỗi giờ · giờ qua: ${nf((hrs[hrs.length - 1] || {}).nguoi_vao || 0)} người</span>`;
+  const sr = d.nguon || [];
+  $('srcRows').innerHTML = rowsHtml(sr.map(x => ({ l: srcLabel(x.nguon), v: x.nguoi, c: /^qr/.test(x.nguon) ? 'linear-gradient(90deg,#e4572e,#ffc93c)' : '' })), 0, i => `${nf(i.v)} người`);
+  const qrN = sr.filter(x => /^qr/.test(x.nguon)).reduce((a, x) => a + x.nguoi, 0);
+  $('srcNote').textContent = qrN ? `Quét mã QR: ${nf(qrN)} người.` : 'Chưa thấy nguồn "Quét mã QR". Muốn đếm riêng số người quét mã, thêm ?src=qr vào cuối đường dẫn trong mã QR (ví dụ ?src=qr-bo và ?src=qr-cay cho từng gói). Hiện mọi lượt mở link không kèm nguồn được tính là "Mở trực tiếp".';
+  $('devRows').innerHTML = rowsHtml((d.thiet_bi || []).map(x => ({ l: x.thiet_bi === 'mobile' ? 'Điện thoại' : x.thiet_bi === 'desktop' ? 'Máy tính' : 'Khác', v: x.nguoi })), 0, i => `${nf(i.v)} người`);
+
+  // 2. ma trận tuổi x giới
+  const mt = d.ma_tran || [], genders = [...new Set(mt.map(x => x.gioi))].sort((a, b) => (a === 'Nam' ? -2 : a === 'Nữ' ? -1 : 0) - (b === 'Nam' ? -2 : b === 'Nữ' ? -1 : 0) || a.localeCompare(b));
+  const ages = [...new Set(mt.map(x => x.tuoi))].sort(ageSort);
+  const cell = (a, g) => (mt.find(x => x.tuoi === a && x.gioi === g) || { n: 0 }).n, total = mt.reduce((s, x) => s + x.n, 0), mx = Math.max(1, ...mt.map(x => x.n));
+  let top = null; mt.forEach(x => { if (!top || x.n > top.n) top = x; });
+  $('mx').innerHTML = total ? `<tr><th class="l">Độ tuổi</th>${genders.map(g => `<th>${esc(g)}</th>`).join('')}<th>Tổng</th></tr>` + ages.map(a => {
+    const rt = genders.reduce((s, g) => s + cell(a, g), 0);
+    return `<tr><th class="l">${esc(ageLabel(a))}</th>${genders.map(g => { const n = cell(a, g); const isTop = top && top.tuoi === a && top.gioi === g && n > 0; return `<td class="${isTop ? 'top' : ''}" style="${n ? `background:rgba(78,178,230,${(.12 + .7 * n / mx).toFixed(2)})` : ''}"><b>${nf(n)}</b><span>${pct(n, total)}</span></td>`; }).join('')}<td class="tot"><b>${nf(rt)}</b><span>${pct(rt, total)}</span></td></tr>`;
+  }).join('') + `<tr><th class="l">Tổng</th>${genders.map(g => { const gt = ages.reduce((s, a) => s + cell(a, g), 0); return `<td class="tot"><b>${nf(gt)}</b><span>${pct(gt, total)}</span></td>`; }).join('')}<td class="tot"><b>${nf(total)}</b></td></tr>` : '';
+  $('mxInsight').textContent = total && top ? `Nhóm đông nhất: ${top.gioi} · ${ageLabel(top.tuoi)}, ${nf(top.n)} người (${pct(top.n, total)} số người trả lời).` : 'Chưa có ai trả lời khảo sát.';
+  $('mxNote').innerHTML = `Dựa trên ${nf(total)} người trả lời khảo sát${t.nguoi_quay ? ` (${pct(total, t.nguoi_quay)} số người quay reel)` : ''}. Người chưa trả lời không có trong bảng.${total < 30 ? ' <span class="warn">Mẫu còn ít (dưới 30) nên chưa đáng tin để kết luận.</span>' : ''}`;
+
+  // 3. điểm
+  const dg = d.diem || {}, EMO = ['😖', '😕', '😐', '😋', '🤩'];
+  $('rates').innerHTML = [['bo', 'CORN CHIP Bắp Bơ', '🧈🌽', '#ffc93c'], ['cay', 'CORN CHIP Bắp Cay', '🌶️🌽', '#e4572e']].map(([k, name, ico, col]) => {
+    const r = dg[k] || { n: 0, chua_thu: 0, phan_bo: [0, 0, 0, 0, 0] }, mxv = Math.max(1, ...r.phan_bo), tot = r.n + r.chua_thu;
+    return `<div class="card"><h3>${ico} ${name}</h3><div class="rate ${k}"><div class="big">${dec(r.tb)}<small> / 5</small></div><div class="note">${nf(r.n)} người chấm · ${nf(r.chua_thu)} người chưa thử${tot ? ` (${pct(r.chua_thu, tot)})` : ''}</div></div>
+      <div class="rows dist" style="--c:${col}">${r.phan_bo.map((v, i) => `<div class="row"><span class="l">${EMO[i]} ${i + 1}</span><span class="t"><i style="width:${r.n ? Math.max(v ? 2 : 0, 100 * v / mxv) : 0}%"></i></span><span class="v">${nf(v)}</span></div>`).join('')}</div></div>`;
+  }).join('');
+  const rateTable = (list, label, sort) => list.length ? `<tr><th class="l">${label}</th><th>Số người</th><th>Bắp Bơ</th><th>Bắp Cay</th></tr>` + list.slice().sort(sort).map(x => `<tr><th class="l">${esc(label === 'Độ tuổi' ? ageLabel(x.nhom) : x.nhom)}</th><td class="tot"><b>${nf(x.n)}</b></td><td style="background:rgba(255,201,60,.18)"><b>${dec(x.tb_bo)}</b></td><td style="background:rgba(228,87,46,.2)"><b>${dec(x.tb_cay)}</b></td></tr>`).join('') : '<tr><td class="tot">Chưa có số liệu.</td></tr>';
+  $('ageRate').innerHTML = rateTable(d.diem_theo_tuoi || [], 'Độ tuổi', (a, b) => ageSort(a.nhom, b.nhom));
+  $('genderRate').innerHTML = rateTable(d.diem_theo_gioi || [], 'Giới tính', (a, b) => String(a.nhom).localeCompare(String(b.nhom)));
+
+  // 4. lựa chọn khi quay
+  const lc = d.lua_chon || {};
+  $('viRows').innerHTML = shareRows(lc.vi, VI, VI_C);
+  const vTot = (lc.vi || []).reduce((s, x) => s + x.n, 0);
+  $('viNote').textContent = vTot ? `${nf(vTot)} người đã quay reel.` : '';
+  $('watchRows').innerHTML = shareRows(lc.watch, WATCH);
+  $('moodRows').innerHTML = shareRows(lc.mood, MOOD);
+  $('eraRows').innerHTML = shareRows(lc.era, ERA);
+  $('filmRows').innerHTML = rowsHtml((d.phim || []).map(x => ({ l: x.k, v: x.n })), 0, i => `${nf(i.v)} lần`);
+  const va = (d.vi_theo_tuoi || []).slice().sort((a, b) => ageSort(a.tuoi, b.tuoi));
+  $('viAge').innerHTML = va.length ? '<tr><th class="l">Độ tuổi</th><th>Chọn Bắp Bơ</th><th>Chọn Bắp Cay</th></tr>' + va.map(x => { const s = x.bo + x.cay; return `<tr><th class="l">${esc(ageLabel(x.tuoi))}</th><td style="background:rgba(255,201,60,.18)"><b>${nf(x.bo)}</b><span>${pct(x.bo, s)}</span></td><td style="background:rgba(228,87,46,.2)"><b>${nf(x.cay)}</b><span>${pct(x.cay, s)}</span></td></tr>`; }).join('') : '<tr><td class="tot">Chưa có số liệu.</td></tr>';
+
+  // 5. gắn bó
+  const sample = n => n < 30 ? ' · mẫu ít' : '';
+  $('kpis2').innerHTML = kpiHtml([
+    [nf(t.nguoi_quay), 'Người quay reel', `${nf(t.nguoi_quay_tu_3_lan)} người quay từ 3 lần trở lên`],
+    [nf(t.luu_ve), 'Lượt bấm "Lưu vé xem phim"', t.luot_quay ? pct(t.luu_ve, t.luot_quay) + ' số lượt quay' : ''],
+    [dur(t.tb_phien_giay), 'Thời gian TB mỗi lượt vào', t.so_phien_do_duoc ? `đo được ${nf(t.so_phien_do_duoc)} lượt · trung vị ${dur(t.trung_vi_phien_giay)}` : 'chưa đo được'],
+    [pct(q.d1, q.d1_mau), 'Quay lại hôm sau', `${nf(q.d1)}/${nf(q.d1_mau)} người${sample(q.d1_mau || 0)}`],
+    [pct(q.d7, q.d7_mau), 'Quay lại trong 7 ngày', `${nf(q.d7)}/${nf(q.d7_mau)} người${sample(q.d7_mau || 0)}`],
+    [pct(q.nhieu_ngay, q.tong_nguoi), 'Đã vào từ 2 ngày khác nhau', `${nf(q.nhieu_ngay)}/${nf(q.tong_nguoi)} người`]
+  ]);
+}
+
+/* ---------- dữ liệu mẫu để xem bố cục (mở bằng #demo) ---------- */
+function demoData(){
+  const today = vnToday(), days = [], hrs = []; let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 29; i >= 0; i--){ const v = Math.round(30 + 110 * Math.exp(-i / 9) * (0.7 + rnd() * .6)); days.push({ ngay: addDays(today, -i), nguoi_vao: v, nguoi_quay: Math.round(v * .8), luot_quay: Math.round(v * 2.1) }); }
+  for (let h = 23; h >= 0; h--){ const hh = (new Date().getHours() - h + 24) % 24; hrs.push({ gio: `${String(hh).padStart(2, '0')}h`, nguoi_vao: Math.round(2 + 30 * Math.max(0, Math.sin((hh - 9) / 15 * Math.PI)) * (0.6 + rnd() * .5)) }); }
+  const w = { 'u15': [12, 15], '15-18': [48, 61], '19-22': [55, 70], '23-30': [33, 37], '30+': [14, 18] }, mt = [];
+  AGE_ORDER.forEach(a => { mt.push({ tuoi: a, gioi: 'Nam', n: w[a][0] }); mt.push({ tuoi: a, gioi: 'Nữ', n: w[a][1] }); });
+  return { cap_nhat: new Date().toISOString(), hom_nay: today,
+    tong: { luot_vao: 2410, nguoi_vao: 1530, nguoi_moi: 1390, nguoi_quay: 1225, luot_quay: 3180, luu_ve: 402, tra_loi_khao_sat: 363, tb_phien_giay: 148, trung_vi_phien_giay: 112, so_phien_do_duoc: 1980, tb_quay_moi_nguoi: 2.6, nguoi_quay_tu_3_lan: 410 },
+    ngay: days, gio: hrs, nguon: [{ nguon: 'qr-bo', nguoi: 690, luot: 800 }, { nguon: 'qr-cay', nguoi: 512, luot: 600 }, { nguon: 'l.facebook.com', nguoi: 160, luot: 190 }, { nguon: 'direct', nguoi: 168, luot: 210 }],
+    thiet_bi: [{ thiet_bi: 'mobile', nguoi: 1410 }, { thiet_bi: 'desktop', nguoi: 120 }],
+    ma_tran: mt, diem: { bo: { n: 301, chua_thu: 62, tb: 4.21, phan_bo: [6, 12, 38, 101, 144] }, cay: { n: 248, chua_thu: 115, tb: 3.97, phan_bo: [9, 18, 45, 92, 84] } },
+    diem_theo_tuoi: AGE_ORDER.map((a, i) => ({ nhom: a, n: w[a][0] + w[a][1], tb_bo: [4.4, 4.3, 4.2, 4.1, 4][i], tb_cay: [3.7, 4.1, 4.1, 3.9, 3.8][i] })),
+    diem_theo_gioi: [{ nhom: 'Nam', n: 162, tb_bo: 4.1, tb_cay: 4.08 }, { nhom: 'Nữ', n: 201, tb_bo: 4.3, tb_cay: 3.88 }],
+    lua_chon: { vi: [{ k: 'butter', n: 702 }, { k: 'spicy', n: 523 }], watch: [{ k: 'besties', n: 380 }, { k: 'love', n: 330 }, { k: 'khong_chon', n: 250 }, { k: 'alone', n: 160 }, { k: 'parents', n: 105 }],
+      mood: [{ k: 'chill', n: 300 }, { k: 'khuya', n: 240 }, { k: 'cuoito', n: 180 }, { k: 'hendo', n: 150 }, { k: 'boost', n: 120 }, { k: 'nao', n: 100 }, { k: 'buon', n: 80 }, { k: 'cuoi', n: 55 }],
+      era: [{ k: 'all', n: 640 }, { k: 'haihuoc', n: 150 }, { k: 'tinhcam', n: 120 }, { k: 'hanhdong', n: 110 }, { k: 'hoathinh', n: 90 }, { k: 'kyao', n: 60 }, { k: 'co', n: 55 }] },
+    phim: [{ k: 'Bố Già', n: 120 }, { k: 'Titanic', n: 104 }, { k: 'Harry Potter', n: 98 }, { k: 'Squid Game: Trò chơi con mực', n: 90 }, { k: 'Mắt Biếc', n: 77 }],
+    vi_theo_tuoi: AGE_ORDER.map((a, i) => ({ tuoi: a, bo: [18, 50, 60, 41, 22][i], cay: [9, 59, 65, 29, 10][i] })),
+    quay_lai: { tong_nguoi: 1530, nhieu_ngay: 210, d1_mau: 1200, d1: 150, d7_mau: 700, d7: 120 } };
+}
+
+/* ---------- gắn sự kiện ---------- */
+document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { range = b.dataset.r; $('tu').value = ''; document.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); load(); });
+$('tu').onchange = () => { document.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', 'false')); load(); };
+$('refresh').onclick = () => load();
+$('logout').onclick = () => { sessionStorage.removeItem(PW_KEY); showLogin(); };
+$('login').onsubmit = e => { e.preventDefault(); $('loginErr').textContent = ''; sessionStorage.setItem(PW_KEY, $('pw').value); $('pw').value = ''; showApp(); load(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('app').hidden) load(); else clearTimeout(timer); });
+
+if (DEMO || sessionStorage.getItem(PW_KEY)){ showApp(); load(); } else showLogin();
+</script>
+</body>
+</html>
