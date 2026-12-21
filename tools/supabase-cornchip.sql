@@ -1,6 +1,6 @@
--- CORN CHIP "Hôm nay xem gì?" → Supabase (dùng chung dự án Supabase với XO Game)
+-- CORN CHIP "Hôm nay xem gì?" → Supabase (dự án riêng "moviematching", tách khỏi XO Game)
 -- Dán toàn bộ file này vào Supabase: SQL Editor → New query → Run. Chạy lại nhiều lần cũng không sao (không mất data).
--- Mọi bảng và hàm của Corn Chip đều có chữ cc_ ở đầu, không đụng tới bảng và hàm của XO Game.
+-- Mọi bảng và hàm của Corn Chip đều có chữ cc_ ở đầu.
 -- Game KHÔNG đọc hay ghi thẳng vào bảng. Nó chỉ gọi hàm cc_ghi(); trang báo cáo chỉ gọi cc_bao_cao() và phải đúng mật khẩu.
 -- Sau khi chạy file này lần đầu, đặt mật khẩu xem báo cáo bằng lệnh ở cuối file (đoạn "ĐẶT MẬT KHẨU").
 

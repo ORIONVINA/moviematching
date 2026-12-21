@@ -188,8 +188,8 @@ details ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;g
   </section>
 </main>
 <script>
-/* Cấu hình kết nối. Khóa này là khóa công khai, cùng khóa trong game. */
-const SB = { url: 'https://zcqcigmmbmuoxhsfwuyb.supabase.co', key: 'sb_publishable_XPl3VOgRv3YwbeHHntNOoA_t7x4AXTS' };
+/* Cấu hình kết nối: dự án Supabase riêng cho Corn Chip. Khóa này là khóa công khai, cùng khóa trong game. */
+const SB = { url: 'https://ivjigsvbcuuijebuhoze.supabase.co', key: 'sb_publishable_1Udhzma9hSJ0BxF38BBQqg_bhjTWuVu' };
 const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);       // chỉ khi chạy thử trên máy mới được đổi địa chỉ
 if (LOCAL){ const a = new URLSearchParams(location.search).get('api'); if (a) SB.url = a; }
 const DEMO = location.hash === '#demo';
