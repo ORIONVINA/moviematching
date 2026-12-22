@@ -586,7 +586,7 @@
     <h2 id="ccSurveyTitle">Cho CORN CHIP biết về bạn nha 🌽</h2>
     <p class="cc-lead">4 câu thôi, chạm là xong.</p>
     <div class="cc-q"><span>Bạn bao nhiêu tuổi?</span><div class="cc-chips" data-q="age">
-      <button data-v="u15">Dưới 15</button><button data-v="15-18">15 – 18</button><button data-v="19-22">19 – 22</button><button data-v="23-30">23 – 30</button><button data-v="30+">Trên 30</button></div></div>
+      <button data-v="6-9">Từ 6 – 9 tuổi</button><button data-v="10-14">Từ 10 – 14 tuổi</button><button data-v="15-18">Từ 15 – 18 tuổi</button><button data-v="19-22">Từ 19 – 22 tuổi</button><button data-v="22+">Trên 22 tuổi</button></div></div>
     <div class="cc-q"><span>Giới tính</span><div class="cc-chips" data-q="gender">
       <button data-v="Nam">Nam</button><button data-v="Nữ">Nữ</button></div></div>
     <div class="cc-q"><span>🧈🌽 Bạn chấm CORN CHIP Bắp Bơ mấy điểm?</span><div class="cc-chips emoji" data-q="rateBo">
@@ -1241,7 +1241,7 @@ const CC_CONFIG = {
   supabase: { url: 'https://ivjigsvbcuuijebuhoze.supabase.co', key: 'sb_publishable_1Udhzma9hSJ0BxF38BBQqg_bhjTWuVu' },
   storageKey: 'cornchip_hnxg_v1',
   surveyDelayMs: 2600,          // chờ người xem đọc vé xong rồi mới hỏi
-  kidAges: ['u15']              // nhóm tuổi nhỏ: câu trả lời không gắn mã người chơi
+  kidAges: ['6-9', '10-14']     // nhóm tuổi nhỏ (giống XO Game): câu trả lời không gắn mã người chơi
 };
 const CCStats = {
   p: null, sid: '', isNew: false, busy: false, fails: 0, timer: 0, spins: 0, asked: false, ans: {},

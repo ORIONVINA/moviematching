@@ -182,7 +182,7 @@ details ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;g
       <li><b>Thời gian trên trang:</b> thời gian trang được mở và đang hiện trên màn hình, mỗi lượt vào tính một lần. Con số đo được lúc người xem rời hoặc chuyển ứng dụng, nên người tắt đột ngột có thể thiếu.</li>
       <li><b>Quay lại hôm sau:</b> trong những người đã vào từ hôm qua trở về trước, bao nhiêu người vào lại đúng ngày hôm sau ngày đầu tiên.</li>
       <li><b>Quay lại trong 7 ngày:</b> tương tự, tính người đã vào từ 7 ngày trước và quay lại ít nhất 1 lần trong 7 ngày sau ngày đầu.</li>
-      <li>Người dưới 15 tuổi trả lời khảo sát không gắn mã người chơi, nên không có trong số quay lại.</li>
+      <li>Người từ 6 đến 14 tuổi trả lời khảo sát không gắn mã người chơi, nên không có trong số quay lại.</li>
       <li>Một người dùng 2 trình duyệt hoặc xóa dữ liệu trình duyệt sẽ bị đếm thành 2 người.</li>
     </ul></details>
   </section>
@@ -270,7 +270,9 @@ function rowsHtml(items, max, fmt){
 }
 
 /* ---------- đổ số liệu ---------- */
-const AGE_ORDER = ['u15', '15-18', '19-22', '23-30', '30+'], AGE_LABEL = { 'u15': 'Dưới 15 tuổi', '15-18': '15 – 18 tuổi', '19-22': '19 – 22 tuổi', '23-30': '23 – 30 tuổi', '30+': 'Trên 30 tuổi', '?': 'Không rõ' };
+// Nhóm tuổi giống XO Game (từ 22/12/2026). Các mã cũ (u15, 23-30, 30+) vẫn hiện tên nếu đã có người trả lời trước đó.
+const AGE_ORDER = ['6-9', '10-14', 'u15', '15-18', '19-22', '22+', '23-30', '30+'], AGE_LABEL = { '6-9': '6 – 9 tuổi', '10-14': '10 – 14 tuổi', '15-18': '15 – 18 tuổi', '19-22': '19 – 22 tuổi', '22+': 'Trên 22 tuổi', 'u15': 'Dưới 15 tuổi (bản cũ)', '23-30': '23 – 30 tuổi (bản cũ)', '30+': 'Trên 30 tuổi (bản cũ)', '?': 'Không rõ' };
+const AGE_NOW = ['6-9', '10-14', '15-18', '19-22', '22+'];
 const ageLabel = a => AGE_LABEL[a] || a;
 const ageSort = (a, b) => { const ia = AGE_ORDER.indexOf(a), ib = AGE_ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || String(a).localeCompare(String(b)); };
 const QR_PACK = { 'qr-bo': ' · gói Bắp Bơ', 'qr-cay': ' · gói Bắp Cay' };
@@ -356,20 +358,20 @@ function demoData(){
   const today = vnToday(), days = [], hrs = []; let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   for (let i = 29; i >= 0; i--){ const v = Math.round(30 + 110 * Math.exp(-i / 9) * (0.7 + rnd() * .6)); days.push({ ngay: addDays(today, -i), nguoi_vao: v, nguoi_quay: Math.round(v * .8), luot_quay: Math.round(v * 2.1) }); }
   for (let h = 23; h >= 0; h--){ const hh = (new Date().getHours() - h + 24) % 24; hrs.push({ gio: `${String(hh).padStart(2, '0')}h`, nguoi_vao: Math.round(2 + 30 * Math.max(0, Math.sin((hh - 9) / 15 * Math.PI)) * (0.6 + rnd() * .5)) }); }
-  const w = { 'u15': [12, 15], '15-18': [48, 61], '19-22': [55, 70], '23-30': [33, 37], '30+': [14, 18] }, mt = [];
-  AGE_ORDER.forEach(a => { mt.push({ tuoi: a, gioi: 'Nam', n: w[a][0] }); mt.push({ tuoi: a, gioi: 'Nữ', n: w[a][1] }); });
+  const w = { '6-9': [6, 8], '10-14': [20, 25], '15-18': [48, 61], '19-22': [55, 70], '22+': [33, 37] }, mt = [];
+  AGE_NOW.forEach(a => { mt.push({ tuoi: a, gioi: 'Nam', n: w[a][0] }); mt.push({ tuoi: a, gioi: 'Nữ', n: w[a][1] }); });
   return { cap_nhat: new Date().toISOString(), hom_nay: today,
     tong: { luot_vao: 2410, nguoi_vao: 1530, nguoi_moi: 1390, nguoi_quay: 1225, luot_quay: 3180, luu_ve: 402, tra_loi_khao_sat: 363, tb_phien_giay: 148, trung_vi_phien_giay: 112, so_phien_do_duoc: 1980, tb_quay_moi_nguoi: 2.6, nguoi_quay_tu_3_lan: 410 },
     ngay: days, gio: hrs, nguon: [{ nguon: 'qr-bo', nguoi: 690, luot: 800 }, { nguon: 'qr-cay', nguoi: 512, luot: 600 }, { nguon: 'l.facebook.com', nguoi: 160, luot: 190 }, { nguon: 'direct', nguoi: 168, luot: 210 }],
     thiet_bi: [{ thiet_bi: 'mobile', nguoi: 1410 }, { thiet_bi: 'desktop', nguoi: 120 }],
     ma_tran: mt, diem: { bo: { n: 301, chua_thu: 62, tb: 4.21, phan_bo: [6, 12, 38, 101, 144] }, cay: { n: 248, chua_thu: 115, tb: 3.97, phan_bo: [9, 18, 45, 92, 84] } },
-    diem_theo_tuoi: AGE_ORDER.map((a, i) => ({ nhom: a, n: w[a][0] + w[a][1], tb_bo: [4.4, 4.3, 4.2, 4.1, 4][i], tb_cay: [3.7, 4.1, 4.1, 3.9, 3.8][i] })),
+    diem_theo_tuoi: AGE_NOW.map((a, i) => ({ nhom: a, n: w[a][0] + w[a][1], tb_bo: [4.4, 4.3, 4.2, 4.1, 4][i], tb_cay: [3.7, 4.1, 4.1, 3.9, 3.8][i] })),
     diem_theo_gioi: [{ nhom: 'Nam', n: 162, tb_bo: 4.1, tb_cay: 4.08 }, { nhom: 'Nữ', n: 201, tb_bo: 4.3, tb_cay: 3.88 }],
     lua_chon: { vi: [{ k: 'butter', n: 702 }, { k: 'spicy', n: 523 }], watch: [{ k: 'besties', n: 380 }, { k: 'love', n: 330 }, { k: 'khong_chon', n: 250 }, { k: 'alone', n: 160 }, { k: 'parents', n: 105 }],
       mood: [{ k: 'chill', n: 300 }, { k: 'khuya', n: 240 }, { k: 'cuoito', n: 180 }, { k: 'hendo', n: 150 }, { k: 'boost', n: 120 }, { k: 'nao', n: 100 }, { k: 'buon', n: 80 }, { k: 'cuoi', n: 55 }],
       era: [{ k: 'all', n: 640 }, { k: 'haihuoc', n: 150 }, { k: 'tinhcam', n: 120 }, { k: 'hanhdong', n: 110 }, { k: 'hoathinh', n: 90 }, { k: 'kyao', n: 60 }, { k: 'co', n: 55 }] },
     phim: [{ k: 'Bố Già', n: 120 }, { k: 'Titanic', n: 104 }, { k: 'Harry Potter', n: 98 }, { k: 'Squid Game: Trò chơi con mực', n: 90 }, { k: 'Mắt Biếc', n: 77 }],
-    vi_theo_tuoi: AGE_ORDER.map((a, i) => ({ tuoi: a, bo: [18, 50, 60, 41, 22][i], cay: [9, 59, 65, 29, 10][i] })),
+    vi_theo_tuoi: AGE_NOW.map((a, i) => ({ tuoi: a, bo: [18, 50, 60, 41, 22][i], cay: [9, 59, 65, 29, 10][i] })),
     quay_lai: { tong_nguoi: 1530, nhieu_ngay: 210, d1_mau: 1200, d1: 150, d7_mau: 700, d7: 120 } };
 }
 
