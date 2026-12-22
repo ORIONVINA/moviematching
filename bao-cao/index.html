@@ -67,7 +67,7 @@ table.mx{border-collapse:separate;border-spacing:4px;width:100%}
 .mx td{text-align:center;border-radius:10px;padding:12px 6px;font-variant-numeric:tabular-nums;background:#101845;min-width:70px}
 .mx td b{display:block;font-size:18px}
 .mx td span{font-size:11.5px;color:var(--muted)}
-.mx td.top{outline:2.5px solid var(--gold);outline-offset:-1px}
+.mx td.hot{outline:2.5px solid var(--gold);outline-offset:-1px}   /* ô đông nhất: tên lớp riêng, không trùng .top của phần đầu trang */
 .mx td.tot{background:transparent;color:var(--muted)}
 .insight{background:rgba(255,212,46,.1);border:1px solid rgba(255,212,46,.45);border-radius:12px;padding:11px 14px;font-weight:600}
 .rate{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
@@ -313,7 +313,7 @@ function render(d){
   let top = null; mt.forEach(x => { if (!top || x.n > top.n) top = x; });
   $('mx').innerHTML = total ? `<tr><th class="l">Độ tuổi</th>${genders.map(g => `<th>${esc(g)}</th>`).join('')}<th>Tổng</th></tr>` + ages.map(a => {
     const rt = genders.reduce((s, g) => s + cell(a, g), 0);
-    return `<tr><th class="l">${esc(ageLabel(a))}</th>${genders.map(g => { const n = cell(a, g); const isTop = top && top.tuoi === a && top.gioi === g && n > 0; return `<td class="${isTop ? 'top' : ''}" style="${n ? `background:rgba(78,178,230,${(.12 + .7 * n / mx).toFixed(2)})` : ''}"><b>${nf(n)}</b><span>${pct(n, total)}</span></td>`; }).join('')}<td class="tot"><b>${nf(rt)}</b><span>${pct(rt, total)}</span></td></tr>`;
+    return `<tr><th class="l">${esc(ageLabel(a))}</th>${genders.map(g => { const n = cell(a, g); const isTop = top && top.tuoi === a && top.gioi === g && n > 0; return `<td class="${isTop ? 'hot' : ''}" style="${n ? `background:rgba(78,178,230,${(.12 + .7 * n / mx).toFixed(2)})` : ''}"><b>${nf(n)}</b><span>${pct(n, total)}</span></td>`; }).join('')}<td class="tot"><b>${nf(rt)}</b><span>${pct(rt, total)}</span></td></tr>`;
   }).join('') + `<tr><th class="l">Tổng</th>${genders.map(g => { const gt = ages.reduce((s, a) => s + cell(a, g), 0); return `<td class="tot"><b>${nf(gt)}</b><span>${pct(gt, total)}</span></td>`; }).join('')}<td class="tot"><b>${nf(total)}</b></td></tr>` : '';
   $('mxInsight').textContent = total && top ? `Nhóm đông nhất: ${top.gioi} · ${ageLabel(top.tuoi)}, ${nf(top.n)} người (${pct(top.n, total)} số người trả lời).` : 'Chưa có ai trả lời khảo sát.';
   $('mxNote').innerHTML = `Dựa trên ${nf(total)} người trả lời khảo sát${t.nguoi_quay ? ` (${pct(total, t.nguoi_quay)} số người quay reel)` : ''}. Người chưa trả lời không có trong bảng.${total < 30 ? ' <span class="warn">Mẫu còn ít (dưới 30) nên chưa đáng tin để kết luận.</span>' : ''}`;
